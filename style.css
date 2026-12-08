@@ -1,0 +1,147 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  background: #eff5f3;
+  color: #20332f;
+  direction: rtl;
+  line-height: 1.8;
+}
+
+header {
+  background: linear-gradient(135deg, #176e69, #249b91);
+  color: white;
+  padding: 32px 20px;
+  border-radius: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 30px;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  background: white;
+  border-radius: 16px;
+  padding: 5px;
+  gap: 4px;
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+nav button {
+  flex: 1;
+  border: none;
+  background: white;
+  color: #536561;
+  padding: 12px 4px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav button.active {
+  background: #208780;
+  color: white;
+}
+
+main {
+  margin-top: 20px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+.notice {
+  background: #dff2ef;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.option {
+  background: white;
+  border: 1px solid #dce5e1;
+  border-radius: 18px;
+  padding: 22px 12px;
+  min-height: 100px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #20332f;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #0000000d;
+}
+
+.option.selected {
+  background: #d9f1ed;
+  border: 2px solid #208780;
+}
+
+.emoji {
+  display: block;
+  font-size: 32px;
+}
+
+details {
+  background: white;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  border: 1px solid #dce5e1;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+progress {
+  width: 100%;
+  accent-color: #208780;
+}
+
+.next {
+  background: #208780;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  width: 100%;
+  font-size: 18px;
+  margin-top: 16px;
+}
+
+footer {
+  text-align: center;
+  color: #647773;
+  padding: 30px 10px;
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 800px) {
+  body {
+    max-width: 760px;
+    margin: auto;
+  }
+}
