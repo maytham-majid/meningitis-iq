@@ -8,7 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=blue2">
+<link rel="stylesheet" href="style.css?v=blue3">
+<style>
+.symptom-overview{margin:1rem 0;padding:.8rem 1rem}
+.video-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.4rem 0 1rem}
+.video-actions .ghost{min-height:44px;margin:0;color:var(--accent);border-color:var(--accent)}
+.video-actions a{display:inline-flex;align-items:center;min-height:44px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -34,6 +40,14 @@
   <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:911">911</a>.
     <a class="hosp" id="hosp" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89+%D8%AD%D9%83%D9%88%D9%85%D9%8A+%D9%82%D8%B1%D9%8A%D8%A8+%D9%85%D9%86%D9%8A" target="_blank" rel="noopener">📍 أقرب مستشفى حكومي</a>
     <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
+
+  <details class="symptom-overview" open>
+    <summary>أعراض التهاب السحايا وعلامات الخطر</summary>
+    <p><strong>عند الكبار والأطفال:</strong> حرارة، صداع شديد، تيبّس الرقبة، تقيؤ أو انزعاج من الضوء.</p>
+    <p><strong>عند الرضّع:</strong> ضعف الرضاعة، خمول، بكاء غير معتاد، أو انتفاخ اليافوخ.</p>
+    <p><strong>روح للطوارئ فورًا إذا اشتبهت بالمرض.</strong> التشنّج، صعوبة الإيقاظ، صعوبة التنفّس الشديدة أو طفح لا يختفي بالضغط علامات خطر. لا تنتظر إكمال الفحص.</p>
+  </details>
+  <p class="note">اختار العمر حتى تبدأ الفحص. <a href="#learn/educational-videos">شاهد الفيديوهات التعليمية</a></p>
 
   <div id="wizard">
     <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><div class="pbar"><span id="pfill"></span></div><span id="stepno"></span></div>
@@ -165,19 +179,31 @@
     </ul>
     <p class="note">الرضيع ممكن ما تطلع عنده العلامات المعروفة مثل تيبّس الرقبة، فلا تنتظرها.</p>
     <p class="note"><b>إذا طلعت النتيجة طبيعية، هذا ما يعني ماكو التهاب سحايا. أي شخص عنده أعراض لازم يشوفه طبيب.</b></p>
-    <p class="note" style="margin-top:14px"><b>فيديوهات تعليمية بالعربي من الموقع المرجعي</b></p>
+    <h3 id="educational-videos">فيديوهات تعليمية بالعربي من الموقع المرجعي</h3>
     <p class="note" style="margin:0 0 4px">١. نوبة التشنج والتهاب السحايا</p>
+    <div class="video-lesson">
     <video controls playsinline preload="none" poster="https://maytham-altaan.github.io/meningitis-iq/videos/1-seizure.jpg" src="https://maytham-altaan.github.io/meningitis-iq/videos/1-seizure-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
-    <p class="note"><a href="https://maytham-altaan.github.io/meningitis-iq/videos/1-seizure-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-actions"><button type="button" class="ghost small-btn" data-play-lesson>شغّل الفيديو</button> <a href="https://maytham-altaan.github.io/meningitis-iq/videos/1-seizure-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-status" role="status" hidden></p>
+    </div>
     <p class="note" style="margin:0 0 4px">٢. علامة برودزنسكي</p>
+    <div class="video-lesson">
     <video controls playsinline preload="none" poster="https://maytham-altaan.github.io/meningitis-iq/videos/2-brudzinski.jpg" src="https://maytham-altaan.github.io/meningitis-iq/videos/2-brudzinski-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
-    <p class="note"><a href="https://maytham-altaan.github.io/meningitis-iq/videos/2-brudzinski-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-actions"><button type="button" class="ghost small-btn" data-play-lesson>شغّل الفيديو</button> <a href="https://maytham-altaan.github.io/meningitis-iq/videos/2-brudzinski-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-status" role="status" hidden></p>
+    </div>
     <p class="note" style="margin:0 0 4px">٣. علامة كيرنيج</p>
+    <div class="video-lesson">
     <video controls playsinline preload="none" poster="https://maytham-altaan.github.io/meningitis-iq/videos/3-kernig.jpg" src="https://maytham-altaan.github.io/meningitis-iq/videos/3-kernig-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
-    <p class="note"><a href="https://maytham-altaan.github.io/meningitis-iq/videos/3-kernig-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-actions"><button type="button" class="ghost small-btn" data-play-lesson>شغّل الفيديو</button> <a href="https://maytham-altaan.github.io/meningitis-iq/videos/3-kernig-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-status" role="status" hidden></p>
+    </div>
     <p class="note" style="margin:0 0 4px" id="glasstest">٤. فحص الكلاص للطفح</p>
+    <div class="video-lesson">
     <video controls playsinline preload="none" poster="https://maytham-altaan.github.io/meningitis-iq/videos/4-glasstest.jpg" src="https://maytham-altaan.github.io/meningitis-iq/videos/4-glasstest-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
-    <p class="note"><a href="https://maytham-altaan.github.io/meningitis-iq/videos/4-glasstest-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-actions"><button type="button" class="ghost small-btn" data-play-lesson>شغّل الفيديو</button> <a href="https://maytham-altaan.github.io/meningitis-iq/videos/4-glasstest-ar.mp4" target="_blank" rel="noopener noreferrer">افتح الفيديو مباشرة</a></p>
+    <p class="note video-status" role="status" hidden></p>
+    </div>
   </details>
 
   <details open>
@@ -435,7 +461,11 @@ function route() {
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 's-' + t;
   for (const a of document.querySelectorAll('#tabs a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   const d = t === 'learn' && sub && document.getElementById(sub);
-  if (d) { d.open = true; glideTo(d); } else toTop();
+  if (d) {
+    const details = d.closest('details');
+    if (details) details.open = true;
+    glideTo(d);
+  } else toTop();
 }
 addEventListener('hashchange', route);
 
@@ -676,6 +706,21 @@ go('age');
   dlg.addEventListener('click', e => { if (e.target === dlg) closeFont(); });
 }
 
+/* Explicit playback and a direct-source fallback for in-app browsers. */
+for (const lesson of document.querySelectorAll('.video-lesson')) {
+  const video = lesson.querySelector('video');
+  const notice = lesson.querySelector('.video-status');
+  const showFallback = () => {
+    notice.textContent = 'إذا ما اشتغل المشغّل، اضغط «افتح الفيديو مباشرة».';
+    notice.hidden = false;
+  };
+  video.addEventListener('error', showFallback);
+  lesson.querySelector('[data-play-lesson]').addEventListener('click', () => {
+    notice.hidden = true;
+    video.play().catch(showFallback);
+  });
+}
+
 /* video popup: opens over the page and closes back to the same spot, answers kept */
 {
   const dlg = $('#viddlg'), vp = $('#vidplayer');
@@ -693,4 +738,4 @@ go('age');
 }
 </script>
 </body>
-</html>.
+</html>
