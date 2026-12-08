@@ -1,21 +1,21 @@
-/* Calm clinical palette: soft teal on near-white, softened status colours (always paired with icon + words). */
+/* Calm clinical palette: medical blue on near-white, softened status colours (always paired with icon + words). */
 :root{
-  --page:#f3f7f6;--surface:#fff;--surface2:#f6faf9;
-  --ink:#1d2b29;--ink2:#5d6e6a;--line:#e1e9e7;--axis:#c9d6d3;
-  --accent:#1f8a84;--accent2:#2aa198;--accent-soft:#e2f3f1;--accent-ink:#fff;
-  --hero1:#17766f;--hero2:#2a9d92;--bar:#1f8a84;
+  --page:#f1f6fc;--surface:#fff;--surface2:#f6f9fe;
+  --ink:#162c48;--ink2:#48617c;--line:#d7e4f2;--axis:#bbcee3;
+  --accent:#145ca8;--accent2:#1769bd;--accent-soft:#e4f0ff;--accent-ink:#fff;
+  --hero1:#123b70;--hero2:#1769b5;--bar:#145ca8;
   --red:#d64545;--red-ink:#b42d2d;--red-soft:#fdecec;
   --orange:#e8913a;--orange-ink:#a35a12;--orange-soft:#fdf2e6;
   --green:#2f9e63;--green-ink:#1f7a49;--green-soft:#e7f6ee;
-  --shadow:0 1px 2px rgba(16,40,38,.05),0 6px 22px rgba(16,40,38,.07);
+  --shadow:0 1px 2px rgba(16,40,74,.05),0 6px 22px rgba(16,40,74,.07);
   --radius:16px;--ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root{
-  --page:#0e1615;--surface:#15201f;--surface2:#1b2826;
-  --ink:#e4eeec;--ink2:#9db1ad;--line:#24332f;--axis:#36493f;
-  --accent:#3fb5aa;--accent2:#58c6bb;--accent-soft:#163330;--accent-ink:#04201d;
-  --hero1:#0f514c;--hero2:#1b7a71;--bar:#3fb5aa;
+  --page:#0e1725;--surface:#162338;--surface2:#1b2b43;
+  --ink:#e5eefc;--ink2:#a7bad1;--line:#293e57;--axis:#3b536e;
+  --accent:#78baff;--accent2:#96cbff;--accent-soft:#193750;--accent-ink:#081e34;
+  --hero1:#12355f;--hero2:#16589b;--bar:#78baff;
   --red:#e86a6a;--red-ink:#f3a0a0;--red-soft:#2e1a1a;
   --orange:#eda45c;--orange-ink:#f3bd86;--orange-soft:#2e2316;
   --green:#4cc285;--green-ink:#86d9ad;--green-soft:#15291f;
@@ -55,7 +55,7 @@ h1{margin:0;font-size:1.65rem;line-height:1.3;font-weight:700}
 main>section{animation:rise .45s var(--ease) both}
 
 /* ---------- buttons ---------- */
-.cta,button{display:block;width:100%;text-align:center;padding:.95rem;border:0;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:1rem 0;box-shadow:0 6px 18px rgba(31,138,132,.28);transition:transform .2s var(--ease),filter .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.cta,button{display:block;width:100%;text-align:center;padding:.95rem;border:0;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:1rem 0;box-shadow:0 6px 18px rgba(20,92,168,.28);transition:transform .2s var(--ease),filter .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .cta:hover,button:hover{filter:brightness(1.05)}
 .cta:active,button:active{transform:scale(.98)}
 button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
@@ -88,7 +88,7 @@ button.small{border-color:var(--red);color:var(--red-ink)}
 .big button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
 
 .checks{display:grid;gap:.5rem;margin-top:.9rem}
-.checks label{display:flex;gap:.8rem;align-items:center;padding:.8rem .9rem;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;line-height:1.55;box-shadow:0 1px 2px rgba(16,40,38,.04);transition:border-color .2s,background .2s,transform .15s}
+.checks label{display:flex;gap:.8rem;align-items:center;padding:.8rem .9rem;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;line-height:1.55;box-shadow:0 1px 2px rgba(16,40,74,.04);transition:border-color .2s,background .2s,transform .15s}
 .checks label:active{transform:scale(.99)}
 .checks input{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--axis);border-radius:8px;background:var(--surface) center/15px no-repeat;cursor:pointer;transition:background-color .2s,border-color .2s,transform .25s var(--ease)}
 .checks input:checked{background-color:var(--accent);border-color:var(--accent);transform:scale(1.08);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -208,3 +208,24 @@ table.bars tr:hover{background:var(--surface2)}
 @media (max-width:420px){.two{grid-template-columns:1fr}h1{font-size:1.45rem}.big.three button{min-height:84px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .vaxform h2{font-size:1.4rem;line-height:1.45;margin:.5rem 0 .1rem}.vaxform h2.sub-q{margin-top:1.4rem}.vaxform .note{margin:.1rem 0 0}
+
+/* Match the control colors set by the embedded styles in index.html. */
+#fontclose#fontclose,
+#vidclose#vidclose {
+  background: var(--hero2);
+  color: #fff;
+}
+
+#s-check .fontbtn {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#fontdlg svg rect[fill="#f6faf9"] { fill: #f6f9fe; }
+#fontdlg svg line[stroke="#e1e9e7"] { stroke: #d7e4f2; }
+#fontdlg svg path[stroke="#1f8a84"] { stroke: #145ca8; }
+#fontdlg svg rect[fill="#e2f3f1"] { fill: #e4f0ff; }
+#fontdlg svg text[fill="#1f7a73"] { fill: #145ca8; }
+
+.site-credit{position:relative;margin:.7rem 0 0;padding-top:.55rem;border-top:1px solid #ffffff55;font-size:.9rem}.site-credit bdi{font-weight:700}
