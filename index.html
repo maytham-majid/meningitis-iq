@@ -1,13 +1,233 @@
+<!doctype html>
+<html lang="ar-IQ" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>التهاب السحايا | الدكتور الصيدلاني ميثم المياحي</title>
+  <link rel="stylesheet" href="style.css?v=blue2">
+  <style>
+    .site-credit {
+      position: relative;
+      margin: .8rem 0 0;
+      padding-top: .65rem;
+      border-top: 1px solid #ffffff55;
+    }
+    .video-card { margin: 1rem 0; }
+    .video-card video {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      background: #0d2441;
+    }
+    .video-card a { display: inline-block; margin-top: .35rem; }
+    select { font: inherit; max-width: 100%; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-main">
+      <div>
+        <h1>التهاب السحايا</h1>
+        <p class="sub">تعرّف على الأعراض وعلامات الخطر والوقاية.</p>
+      </div>
+    </div>
+    <p class="site-credit"><strong>الدكتور الصيدلاني ميثم المياحي</strong></p>
+  </header>
 
-التهاب السحايا
-جاوب على أسئلة بسيطة، واعرف إذا تحتاج طبيب أو طوارئ.
-إعداد هذا الموقع الدكتور الصيدلاني ميثم المياحي
-🩺 افحص نفسك 📘 تعلّم عن المرض 💉 هل أحتاج لقاح؟
-ℹ️هذه أداة مساعدة للتوعية، مو أداة تشخيص. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.
+  <nav class="tabs" id="tabs" aria-label="أقسام الموقع">
+    <a href="#check">افحص نفسك</a>
+    <a href="#learn">تعلّم عن المرض</a>
+    <a href="#vaccine">هل أحتاج لقاح؟</a>
+  </nav>
 
-كم عمر المريض؟
-👶أقل من 3 أشهر 🍼3 – 11 شهر 🧒1 – 4 سنوات 🎒5 – 14 سنة 🧑15 – 59 سنة 🧓60 سنة وأكثر
-إجابات الفحص تبقى داخل الصفحة ولا تُرسل.
-هذا الموقع أداة مساعدة للتوعية، مو أداة تشخيص. يساعدك تقرر وين تروح، وما يعوّض عن الطبيب، وما يكدر يفرّق بين الفيروسي والبكتيري.
-القواعد مبنية على: توصيات منظمة الصحة العالمية لتشخيص وعلاج التهاب السحايا (2025)، وتوصيات NICE NG240 (2024).
-ما نجمع أسماء أو أرقام تلفونات أو مواقع دقيقة. الكود مفتوح
+  <main>
+    <section id="s-check">
+      <p class="disclaimer">
+        فحص توعوي يساعدك تتعرّف على علامات الخطر. التشخيص يحتاج تقييم طبي.
+        إجاباتك تبقى داخل الصفحة.
+      </p>
+
+      <div class="alarm">
+        <div><strong>عند الاشتباه بالتهاب السحايا، توجّه للطوارئ فورًا.</strong>
+          لا تنتظر ظهور الطفح أو إكمال الأسئلة.</div>
+      </div>
+
+      <form id="symptom-form">
+        <fieldset>
+          <legend>عمر المريض</legend>
+          <select id="age" required>
+            <option value="">اختار العمر</option>
+            <option value="infant">أقل من 3 أشهر</option>
+            <option value="3-11">من 3 إلى 11 شهر</option>
+            <option value="1-4">من سنة إلى 4 سنوات</option>
+            <option value="5-14">من 5 إلى 14 سنة</option>
+            <option value="15-59">من 15 إلى 59 سنة</option>
+            <option value="60+">60 سنة وأكثر</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>هل عنده أي علامة من هذه؟</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="danger"> تشنّج، تشوّش جديد، أو صعوبة بإيقاظ المريض</label>
+            <label><input type="checkbox" name="danger"> صعوبة شديدة بالتنفس</label>
+            <label><input type="checkbox" name="danger"> طفح جلدي لا يبهت بالضغط</label>
+            <label><input type="checkbox" name="danger"> حرارة مع صداع شديد أو تيبّس الرقبة</label>
+            <label><input type="checkbox" name="danger"> انتفاخ اليافوخ عند الرضيع</label>
+            <label><input type="checkbox" id="fever"> حرارة 38 درجة مئوية أو أكثر</label>
+            <label><input type="checkbox" id="contact"> خالط شخصًا مشخصًا بالتهاب السحايا</label>
+          </div>
+        </fieldset>
+
+        <div class="alarm" id="urgent" role="alert" hidden>
+          <strong>هذه علامة خطر. توجّه إلى أقرب قسم طوارئ الآن.</strong>
+        </div>
+
+        <button type="submit">عرض التوجيه الصحي</button>
+        <button type="reset" class="ghost">البدء من جديد</button>
+      </form>
+
+      <div class="disclaimer" id="result" role="status" hidden></div>
+    </section>
+
+    <section id="s-learn" hidden>
+      <details open>
+        <summary>شنو هو التهاب السحايا؟</summary>
+        <p>هو التهاب الأغشية المحيطة بالدماغ والحبل الشوكي. من أسبابه العدوى الفيروسية والبكتيرية. الاشتباه بالتهاب السحايا يحتاج تقييم طبي عاجل.</p>
+      </details>
+
+      <details>
+        <summary>الأعراض عند الكبار والأطفال</summary>
+        <p>من الأعراض الحمّى، والصداع الشديد، وتيبّس الرقبة، والتقيؤ، والحساسية للضوء. عند الرضّع قد يظهر ضعف الرضاعة، خمول، أو انتفاخ اليافوخ.</p>
+      </details>
+
+      <details>
+        <summary>فحص الكأس وحدوده</summary>
+        <p>الطفح اللي يبقى ظاهر عند الضغط بكأس شفاف علامة خطر. حتى إذا الطفح اختفى أو ما ظهر، يبقى احتمال المرض قائم. لا تؤخّر طلب الرعاية حتى تسوي الفحص.</p>
+      </details>
+
+      <details>
+        <summary>المخالطة والوقاية</summary>
+        <p>إذا خالطت حالة مؤكدة، تواصل مع المركز الصحي اليوم حتى يقيّم نوع المخالطة والحاجة إلى علاج وقائي. اغسل إيدك وراجع سجل اللقاحات مع المركز الصحي.</p>
+      </details>
+
+      <h2>الفيديوهات التعليمية</h2>
+      <p>الفيديوهات العربية من موقع <a href="https://maytham-altaan.github.io/meningitis-iq/#learn">التهاب السحايا المرجعي</a>.</p>
+      <div id="videos"></div>
+    </section>
+
+    <section id="s-vaccine" hidden>
+      <h2>هل أحتاج لقاح؟</h2>
+      <p class="disclaimer">خذ سجل التطعيم وياك للمركز الصحي. اللقاح المناسب يعتمد على العمر والحالة الصحية والسفر والجرعات السابقة.</p>
+
+      <details open>
+        <summary>المكورات السحائية · MenACWY وMenB</summary>
+        <p>تقي هذه اللقاحات من مجموعات مختلفة من المكورات السحائية. اسأل الطبيب عن اللقاح المناسب إذا عندك مشكلة بالطحال، فقر دم منجلي، ضعف مناعة، أو متطلبات سفر للحج أو العمرة.</p>
+      </details>
+
+      <details>
+        <summary>لقاحات الأطفال والوقاية</summary>
+        <p>راجع جدول التطعيم المحلي للقاحات المكورات الرئوية وHib وMMR وBCG. بعض هذه اللقاحات تقي من أمراض قد تسبب التهاب السحايا.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>الدكتور الصيدلاني ميثم المياحي</p>
+    <p>
+      <a href="https://www.who.int/news-room/fact-sheets/detail/meningitis">منظمة الصحة العالمية</a>
+      · <a href="https://www.nice.org.uk/guidance/ng240">NICE</a>
+      · <a href="https://www.cdc.gov/meningitis/">CDC</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+  function showSection() {
+    const routes = ['check', 'learn', 'vaccine'];
+    const hash = location.hash.slice(1);
+    const active = routes.includes(hash) ? hash : 'check';
+
+    for (const route of routes) {
+      document.getElementById('s-' + route).hidden = route !== active;
+      const link = document.querySelector('#tabs a[href="#' + route + '"]');
+      if (route === active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  window.addEventListener('hashchange', showSection);
+  showSection();
+
+  const form = document.getElementById('symptom-form');
+  const urgent = document.getElementById('urgent');
+  const result = document.getElementById('result');
+
+  function hasEmergency() {
+    return Boolean(form.querySelector('input[name="danger"]:checked')) ||
+      (document.getElementById('age').value === 'infant' &&
+       document.getElementById('fever').checked);
+  }
+
+  form.addEventListener('change', () => {
+    urgent.hidden = !hasEmergency();
+    result.hidden = true;
+  });
+
+  form.addEventListener('reset', () => {
+    urgent.hidden = true;
+    result.hidden = true;
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    urgent.hidden = !hasEmergency();
+
+    if (hasEmergency()) {
+      result.textContent = 'توجّه إلى أقرب قسم طوارئ الآن.';
+    } else if (document.getElementById('contact').checked) {
+      result.textContent = 'تواصل اليوم مع المركز الصحي لتقييم المخالطة والحاجة إلى الوقاية. إذا اشتبهت بالمرض، توجّه للطوارئ فورًا.';
+    } else {
+      result.textContent = 'غياب العلامات المذكورة لا يستبعد التهاب السحايا. إذا ظهرت أعراض أو ساءت الحالة، اطلب تقييمًا طبيًا. عند الاشتباه بالمرض توجّه للطوارئ فورًا.';
+    }
+
+    result.hidden = false;
+  });
+
+  const videoBase = 'https://maytham-altaan.github.io/meningitis-iq/videos/';
+  const videos = [
+    ['التشنّج والتهاب السحايا', '1-seizure'],
+    ['علامة برودزنسكي', '2-brudzinski'],
+    ['علامة كيرنيغ', '3-kernig'],
+    ['فحص الكأس للطفح', '4-glasstest']
+  ];
+
+  for (const [title, filename] of videos) {
+    const card = document.createElement('article');
+    card.className = 'video-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+
+    const player = document.createElement('video');
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'none';
+    player.poster = videoBase + filename + '.jpg';
+    player.src = videoBase + filename + '-ar.mp4';
+    player.setAttribute('aria-label', title);
+
+    const direct = document.createElement('a');
+    direct.href = player.src;
+    direct.target = '_blank';
+    direct.rel = 'noopener noreferrer';
+    direct.textContent = 'افتح الفيديو مباشرة';
+
+    card.append(heading, player, direct);
+    document.getElementById('videos').append(card);
+  }
+</script>
+</body>
+</html>
